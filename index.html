@@ -840,6 +840,45 @@
       .focus-grid li { min-height: 64px; }
       .hero-title { font-size: clamp(2.2rem, 10vw, 3.1rem); }
     }
+
+    /* Retro engineering notebook */
+    :root {
+      --bg: #f3efe4;
+      --surface: #fffdf6;
+      --surface-alt: #e9e3d3;
+      --text: #191a17;
+      --text-muted: #3f4039;
+      --text-subtle: #66665c;
+      --border: #b9b19e;
+      --accent: #b64b2a;
+      --accent-soft: #f1dfd3;
+    }
+    body {
+      background-color: var(--bg);
+      background-image: linear-gradient(rgba(72, 79, 63, .055) 1px, transparent 1px), linear-gradient(90deg, rgba(72, 79, 63, .055) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+    main { position: relative; }
+    .hero, .details-grid, .contact-section, footer { position: relative; }
+    .hero-title { text-transform: uppercase; text-shadow: 3px 3px 0 #d9d1bf; }
+    .highlight { background: var(--accent-soft); color: #84371e; }
+    .card-front, .focus-grid li, .exp-item, .project-item, .meta-block, .framework-item, .language-grid .stack-item, .tool-list .stack-item {
+      border-radius: 0 !important;
+      box-shadow: 3px 3px 0 rgba(25, 26, 23, .13);
+    }
+    .focus-grid li { background: var(--surface); border-color: var(--border); }
+    .focus-grid .material-symbols-outlined { color: var(--accent); }
+    .col-heading, .stack-label, .meta-title { text-transform: uppercase; letter-spacing: .09em; }
+    .col-heading { border-bottom: 2px solid var(--accent); padding-bottom: 10px; }
+    .project-title, .exp-role { color: #85391f; }
+    .contact-section { border-top: 2px solid var(--text); }
+    .btn-action { border-radius: 0 !important; }
+    .footer-socials, .footer-socials a { border-radius: 0 !important; }
+    .footer-socials { background: var(--surface); border-color: var(--border); }
+    .footer-socials a { background: var(--text); }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
   </style>
 </head>
 <body>
@@ -858,7 +897,7 @@
             My focus spans CAD and mechanical design, actuator design, custom PCBs for microcontrollers, embedded firmware, sensors, and control systems. I’m especially interested in prosthetics and human-machine interfaces.
           </p>
           <p>
-            I teach computing and robotics while pursuing a BSc in Information Technology at Accra Institute of Technology. I also bring a software background in C/C++, Python, Go, Rust, and web development.
+            I teach computing and robotics while pursuing a BSc in Information Technology at Accra Institute of Technology. My work is guided by practical experimentation, human-centered design, and a love of building things that move.
           </p>
         </div>
       </div>
@@ -875,103 +914,45 @@
 
     <!-- 3-Column Details -->
     <section class="details-grid">
-      <!-- Column 1: Work Experience -->
+      <!-- Column 1: Experience -->
       <div id="experience">
-        <h2 class="col-heading">Experience &amp; Teaching</h2>
-
+        <h2 class="col-heading">Field Notes</h2>
         <div class="exp-item">
-          <div class="exp-role">Backend Developer</div>
-          <div class="exp-company">SparkLab Africa</div>
+          <div class="exp-role">Independent Biorobotics Work</div>
+          <div class="exp-company">Prosthetics &amp; assistive technology</div>
           <ul class="exp-list">
-            <li>Build and maintain backend components, REST APIs, and database-backed services.</li>
-            <li>Support system integrations and turn requirements into working features.</li>
+            <li>Developing concepts for accessible prosthetic systems shaped around real human movement.</li>
+            <li>Exploring mechanical assemblies, actuator layouts, embedded control, and user interaction.</li>
           </ul>
         </div>
-
         <div class="exp-item">
-          <div class="exp-role">Cybersecurity Analyst and Backend Development Intern</div>
-          <div class="exp-company">Diba Marketing Partners</div>
-          <ul class="exp-list">
-            <li>Contributed to backend and cybersecurity tasks, applying secure-system practices.</li>
-          </ul>
-        </div>
-
-        <div class="exp-item">
-          <div class="exp-role">Computing and Robotics Educator</div>
+          <div class="exp-role">Computing &amp; Robotics Educator</div>
           <div class="exp-company">Trinity Mieve School of Excellence</div>
           <ul class="exp-list">
-            <li>Teach programming, computational thinking, and practical robotics.</li>
+            <li>Teach practical robotics and help students turn core ideas into working projects.</li>
           </ul>
         </div>
       </div>
 
-      <!-- Column 2: Dev Stack -->
+      <!-- Column 2: Engineering practice -->
       <div id="stack">
-        <h2 class="col-heading">Engineering Stack</h2>
-
+        <h2 class="col-heading">Workshop</h2>
         <div class="stack-group">
-          <div class="stack-label">Robotics Focus</div>
+          <div class="stack-label">Areas of practice</div>
           <ul class="focus-grid">
             <li><span class="material-symbols-outlined" aria-hidden="true">accessibility_new</span>Biorobotics &amp; prosthetics</li>
             <li><span class="material-symbols-outlined" aria-hidden="true">design_services</span>CAD &amp; mechanical design</li>
             <li><span class="material-symbols-outlined" aria-hidden="true">settings</span>Actuator design</li>
             <li><span class="material-symbols-outlined" aria-hidden="true">developer_board</span>Custom microcontroller PCBs</li>
             <li><span class="material-symbols-outlined" aria-hidden="true">memory</span>Embedded systems &amp; firmware</li>
-            <li><span class="material-symbols-outlined" aria-hidden="true">sensors</span>Sensors, control &amp; HMI</li>
+            <li><span class="material-symbols-outlined" aria-hidden="true">sensors</span>Sensors &amp; control</li>
             <li><span class="material-symbols-outlined" aria-hidden="true">precision_manufacturing</span>Mechatronics &amp; prototyping</li>
             <li><span class="material-symbols-outlined" aria-hidden="true">touch_app</span>Human-machine interfaces</li>
           </ul>
         </div>
-
         <div class="stack-group">
-          <div class="stack-label">Programming Languages</div>
-          <ul class="stack-list language-grid">
-            <li class="stack-item"><img class="stack-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/php/php-original.svg" alt="PHP" /> PHP</li>
-            <li class="stack-item"><img class="stack-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" alt="Python" /> Python</li>
-            <li class="stack-item"><img class="stack-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/go/go-original.svg" alt="Go" /> Go</li>
-            <li class="stack-item"><img class="stack-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/rust/rust-original.svg" alt="Rust" /> Rust</li>
-            <li class="stack-item"><img class="stack-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/c/c-original.svg" alt="C" /> C</li>
-            <li class="stack-item"><img class="stack-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/cplusplus/cplusplus-original.svg" alt="C++" /> C++</li>
-          </ul>
-        </div>
-
-        <div class="stack-group">
-          <div class="stack-label">Frameworks by Language</div>
-          <ul class="stack-list framework-list">
-            <li class="framework-item">
-              <span class="framework-language">PHP</span>
-              <span class="framework-entry"><img class="stack-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/laravel/laravel-original.svg" alt="" />Laravel</span>
-            </li>
-            <li class="framework-item">
-              <span class="framework-language">Python</span>
-              <span class="framework-entry"><img class="stack-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/django/django-plain.svg" alt="" />Django</span>
-              <span class="framework-entry"><img class="stack-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/fastapi/fastapi-original.svg" alt="" />FastAPI</span>
-            </li>
-            <li class="framework-item">
-              <span class="framework-language">Go</span>
-              <span class="framework-entry"><img class="stack-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/go/go-original.svg" alt="" />Gin</span>
-            </li>
-          </ul>
-        </div>
-
-        <div class="stack-group">
-          <div class="stack-label">Software, Tools &amp; Platforms</div>
-          <ul class="stack-list tool-list">
-            <li class="stack-item"><img class="stack-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg" alt="" /> PostgreSQL, MySQL, SQLite</li>
-            <li class="stack-item"><img class="stack-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/amazonwebservices/amazonwebservices-original.svg" alt="" /> AWS</li>
-            <li class="stack-item"><img class="stack-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg" alt="" /> Git</li>
-            <li class="stack-item"><img class="stack-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg" alt="" /> GitHub</li>
-            <li class="stack-item"><img class="stack-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/linux/linux-original.svg" alt="" /> Linux</li>
-          </ul>
-        </div>
-
-        <div class="stack-group">
-          <div class="stack-label">Core Areas</div>
-          <ul class="stack-list">
-            <li class="stack-item"><span class="badge b-api">API</span> REST APIs, auth, database design</li>
-            <li class="stack-item"><span class="badge b-sec">Sec</span> Application security, cybersecurity</li>
-            <li class="stack-item"><span class="badge b-ml">ML</span> Machine learning</li>
-          </ul>
+          <div class="stack-label">Build cycle</div>
+          <p class="meta-text">Observe → sketch → model → prototype → test → refine</p>
         </div>
       </div>
 
@@ -987,23 +968,6 @@
           </ul>
         </div>
 
-        <div class="project-item">
-          <div class="project-title">Verunum</div>
-          <div class="project-sub">Biometric attendance and institutional identity platform</div>
-          <ul class="exp-list">
-            <li>Go, SQLite, REST API; backend MVP, data structures, and hardware workflow exploration.</li>
-          </ul>
-          <a class="project-link" href="https://github.com/mrnhyie/Verunum" target="_blank" rel="noopener noreferrer">
-            github.com/mrnhyie/Verunum
-          </a>
-        </div>
-
-        <div class="project-item">
-          <div class="project-title">Offline Virtual Employee System</div>
-          <ul class="exp-list">
-            <li>Local AI processing and agent-based workflow concept; shown at a technology exhibition.</li>
-          </ul>
-        </div>
 
         <div class="meta-block">
           <div class="meta-title">Education</div>
@@ -1021,7 +985,7 @@
     <section id="contact" class="contact-section">
       <h2 class="contact-heading">Reach out directly</h2>
       <p class="contact-copy">
-        Have a backend project, security question, or collaboration in mind? Message me on WhatsApp, give me a call, or send an email.
+        Building assistive technology, robotics, or a prosthetic concept? Let’s compare notes. Message me on WhatsApp, call, or email.
       </p>
       <div class="contact-actions">
         <a class="btn-action btn-whatsapp" href="https://wa.me/233548581287" target="_blank" rel="noopener noreferrer">
