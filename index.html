@@ -841,41 +841,38 @@
       .hero-title { font-size: clamp(2.2rem, 10vw, 3.1rem); }
     }
 
-    /* Retro engineering notebook */
+    /* Retro monochrome with dotted technical drawing marks */
     :root {
-      --bg: #f3efe4;
-      --surface: #fffdf6;
-      --surface-alt: #e9e3d3;
-      --text: #191a17;
-      --text-muted: #3f4039;
-      --text-subtle: #66665c;
-      --border: #b9b19e;
-      --accent: #b64b2a;
-      --accent-soft: #f1dfd3;
+      --bg: #ffffff;
+      --surface: #ffffff;
+      --surface-alt: #f7f7f7;
+      --text: #090909;
+      --text-muted: #3f3f3f;
+      --text-subtle: #666666;
+      --border: #888888;
+      --accent: #111111;
+      --accent-soft: #eeeeee;
     }
-    body {
-      background-color: var(--bg);
-      background-image: linear-gradient(rgba(72, 79, 63, .055) 1px, transparent 1px), linear-gradient(90deg, rgba(72, 79, 63, .055) 1px, transparent 1px);
-      background-size: 28px 28px;
-    }
-    main { position: relative; }
-    .hero, .details-grid, .contact-section, footer { position: relative; }
-    .hero-title { text-transform: uppercase; text-shadow: 3px 3px 0 #d9d1bf; }
-    .highlight { background: var(--accent-soft); color: #84371e; }
-    .card-front, .focus-grid li, .exp-item, .project-item, .meta-block, .framework-item, .language-grid .stack-item, .tool-list .stack-item {
+    body { background-color: #ffffff; background-image: none; }
+    .hero-title { text-transform: uppercase; text-shadow: 3px 3px 0 #eeeeee; }
+    .highlight { background: #eeeeee; color: #111111; }
+    .card-front, .focus-grid li, .exp-item, .project-item, .meta-block, .col-heading, .contact-section, .footer-socials, .footer-socials a {
+      border-style: dotted !important;
       border-radius: 0 !important;
-      box-shadow: 3px 3px 0 rgba(25, 26, 23, .13);
     }
-    .focus-grid li { background: var(--surface); border-color: var(--border); }
-    .focus-grid .material-symbols-outlined { color: var(--accent); }
-    .col-heading, .stack-label, .meta-title { text-transform: uppercase; letter-spacing: .09em; }
-    .col-heading { border-bottom: 2px solid var(--accent); padding-bottom: 10px; }
-    .project-title, .exp-role { color: #85391f; }
-    .contact-section { border-top: 2px solid var(--text); }
+    .card-front, .focus-grid li, .exp-item, .project-item, .meta-block {
+      box-shadow: none;
+    }
+    .focus-grid li { background: #ffffff; border-color: #888888; }
+    .focus-grid .material-symbols-outlined, .project-title, .exp-role { color: #111111; }
+    .col-heading { border-bottom: 2px dotted #111111; padding-bottom: 10px; }
+    .contact-section { border-top: 2px dotted #111111; }
+    .footer-socials { background: #ffffff; border-color: #888888; }
+    .footer-socials a { background: #111111; }
     .btn-action { border-radius: 0 !important; }
-    .footer-socials, .footer-socials a { border-radius: 0 !important; }
-    .footer-socials { background: var(--surface); border-color: var(--border); }
-    .footer-socials a { background: var(--text); }
+    * { border-radius: 0 !important; }
+    :where(*):not(svg):not(path) { border-color: var(--border); }
+    :where(*):not(svg):not(path) { border-style: dotted; }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
     }
