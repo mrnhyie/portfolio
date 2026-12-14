@@ -856,8 +856,9 @@
     body { background-color: #ffffff; background-image: none; }
     .hero-title { text-transform: uppercase; text-shadow: 3px 3px 0 #eeeeee; }
     .highlight { background: #eeeeee; color: #111111; }
-    .card-front, .focus-grid li, .exp-item, .project-item, .meta-block, .col-heading, .contact-section, .footer-socials, .footer-socials a {
-      border-style: dotted !important;
+    .card-front, .focus-grid li, .exp-item, .project-item, .meta-block,
+    .col-heading, .contact-section, .footer-socials {
+      border-style: solid !important;
       border-radius: 0 !important;
     }
     .card-front, .focus-grid li, .exp-item, .project-item, .meta-block {
@@ -865,14 +866,13 @@
     }
     .focus-grid li { background: #ffffff; border-color: #888888; }
     .focus-grid .material-symbols-outlined, .project-title, .exp-role { color: #111111; }
-    .col-heading { border-bottom: 2px dotted #111111; padding-bottom: 10px; }
-    .contact-section { border-top: 2px dotted #111111; }
+    .col-heading { border-bottom: 2px solid #111111; padding-bottom: 10px; }
+    .contact-section { border-top: 2px solid #111111; }
     .footer-socials { background: #ffffff; border-color: #888888; }
-    .footer-socials a { background: #111111; }
-    .btn-action { border-radius: 0 !important; }
+    .footer-socials a { background: #111111; border-style: dotted !important; }
+    .btn-action { border-radius: 0 !important; border-style: dotted !important; }
     * { border-radius: 0 !important; }
     :where(*):not(svg):not(path) { border-color: var(--border); }
-    :where(*):not(svg):not(path) { border-style: dotted; }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
     }
