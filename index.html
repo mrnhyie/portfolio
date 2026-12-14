@@ -859,8 +859,13 @@
     * { border: 0 !important; }
     .card-front, .focus-grid li, .exp-item, .project-item, .meta-block,
     .col-heading, .contact-section, .footer-socials { box-shadow: none; }
-    .card-stack { max-width: 500px; padding: 18px; }
+    .hero { grid-template-columns: 1fr 1fr; gap: clamp(28px, 4vw, 56px); }
+    .card-stack { max-width: 600px; padding: 12px; }
     .profile-photo { width: 100%; }
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; }
+      .card-stack { max-width: 560px; }
+    }
     .focus-grid li { background: #f7f7f7; padding: 18px 20px; }
     .focus-grid .material-symbols-outlined, .project-title, .exp-role { color: #111111; }
     .col-heading { padding: 0 0 14px; margin-bottom: 28px; }
