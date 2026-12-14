@@ -759,15 +759,11 @@
       outline-offset: 4px;
     }
 
-    /* Keep bordered elements crisp and square */
-    .tech-tile,
-    .btn-action,
-    .footer-socials,
-    .footer-socials a,
-    .language-grid .stack-item,
-    .framework-item,
-    .tool-list .stack-item {
-      border-radius: 0;
+    /* Keep every page edge crisp and square */
+    *,
+    *::before,
+    *::after {
+      border-radius: 0 !important;
     }
 
     @media (max-width: 860px) {
