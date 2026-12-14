@@ -841,7 +841,7 @@
       .hero-title { font-size: clamp(2.2rem, 10vw, 3.1rem); }
     }
 
-    /* Retro monochrome with dotted technical drawing marks */
+    /* Clean monochrome portfolio finish */
     :root {
       --bg: #ffffff;
       --surface: #ffffff;
@@ -856,23 +856,23 @@
     body { background-color: #ffffff; background-image: none; }
     .hero-title { text-transform: uppercase; text-shadow: 3px 3px 0 #eeeeee; }
     .highlight { background: #eeeeee; color: #111111; }
+    * { border: 0 !important; }
     .card-front, .focus-grid li, .exp-item, .project-item, .meta-block,
-    .col-heading, .contact-section, .footer-socials {
-      border-style: solid !important;
-      border-radius: 0 !important;
-    }
-    .card-front, .focus-grid li, .exp-item, .project-item, .meta-block {
-      box-shadow: none;
-    }
-    .focus-grid li { background: #ffffff; border-color: #888888; }
+    .col-heading, .contact-section, .footer-socials { box-shadow: none; }
+    .card-stack { max-width: 500px; padding: 18px; }
+    .profile-photo { width: 100%; }
+    .focus-grid li { background: #f7f7f7; padding: 18px 20px; }
     .focus-grid .material-symbols-outlined, .project-title, .exp-role { color: #111111; }
-    .col-heading { border-bottom: 2px solid #111111; padding-bottom: 10px; }
-    .contact-section { border-top: 2px solid #111111; }
-    .footer-socials { background: #ffffff; border-color: #888888; }
-    .footer-socials a { background: #111111; border-style: dotted !important; }
-    .btn-action { border-radius: 0 !important; border-style: dotted !important; }
-    * { border-radius: 0 !important; }
-    :where(*):not(svg):not(path) { border-color: var(--border); }
+    .col-heading { padding: 0 0 14px; margin-bottom: 28px; }
+    .exp-item, .project-item, .meta-block { padding: 0 0 22px; margin-bottom: 30px; }
+    .contact-section { padding: 44px 0 28px; }
+    .contact-actions { gap: 16px; padding: 12px 0; }
+    .btn-action { border: 0 !important; border-radius: 999px !important; padding: 15px 24px; }
+    .footer-socials { background: #ffffff; padding: 10px; gap: 10px; }
+    .footer-socials a { background: #111111; border: 0 !important; border-radius: 50% !important; }
+    @media (max-width: 860px) {
+      .card-stack { max-width: 560px; }
+    }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
     }
