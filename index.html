@@ -6,7 +6,7 @@
   <title>mrnhyie — Backend Software Developer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0,0" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0,0&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #ffffff;
@@ -705,6 +705,83 @@
       .framework-item { gap: 10px 14px; padding: 12px; }
       .framework-language { min-width: 66px; }
       .tool-list { grid-template-columns: 1fr; }
+    }
+
+    /* Typography and alignment refinement */
+    body {
+      font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.72;
+      letter-spacing: .005em;
+    }
+    h1, h2, h3, .exp-role, .project-title, .contact-heading, .stack-label, .meta-title {
+      font-family: "Space Grotesk", "DM Sans", sans-serif;
+      letter-spacing: -.025em;
+    }
+    main {
+      max-width: 1120px;
+      padding-inline: clamp(22px, 5vw, 64px);
+    }
+    .hero {
+      grid-template-columns: minmax(0, 1.15fr) minmax(290px, .78fr);
+      align-items: center;
+    }
+    .hero-title { line-height: .99; letter-spacing: -.055em; }
+    .hero-bio { max-width: 62ch; }
+    .hero-bio p { line-height: 1.72; }
+    .details-grid {
+      width: 100%;
+      max-width: none;
+      margin-inline: 0;
+      text-align: left;
+    }
+    .details-grid > div { min-width: 0; }
+    .col-heading {
+      font-size: 1.22rem;
+      line-height: 1.25;
+      letter-spacing: -.02em;
+      padding-bottom: 12px;
+    }
+    .exp-list, .project-sub, .meta-text, .stack-item { line-height: 1.65; }
+    .contact-section {
+      max-width: none;
+      margin-inline: 0;
+      text-align: left;
+    }
+    .contact-copy { max-width: 62ch; }
+    .contact-actions { justify-content: flex-start; }
+    footer {
+      max-width: 1120px;
+      padding-inline: clamp(22px, 5vw, 64px);
+    }
+    .footer-inner { justify-content: flex-start; }
+    a:focus-visible {
+      outline: 3px solid #111111;
+      outline-offset: 4px;
+    }
+
+    /* Keep bordered elements crisp and square */
+    .tech-tile,
+    .btn-action,
+    .footer-socials,
+    .footer-socials a,
+    .language-grid .stack-item,
+    .framework-item,
+    .tool-list .stack-item {
+      border-radius: 0;
+    }
+
+    @media (max-width: 860px) {
+      main { padding-inline: 28px; }
+      .hero { grid-template-columns: 1fr; }
+      .details-grid { width: 100%; }
+      .contact-section { text-align: left; }
+      footer { padding-inline: 28px; }
+    }
+    @media (max-width: 560px) {
+      main { padding: 32px 20px 52px; }
+      .hero-title { letter-spacing: -.045em; }
+      .col-heading { font-size: 1.15rem; }
+      footer { padding-inline: 20px; }
     }
   </style>
 </head>
