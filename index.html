@@ -156,6 +156,33 @@
       .hero::before, .field::after, .workshop::before, .contact::after { width: 35vw; height: 40px; }
     }
 
+
+    .hero .actions .button { transition: background-color .2s ease, color .2s ease, border-color .2s ease; }
+    .hero .actions .button:hover, .hero .actions .button:focus-visible {
+      background: var(--coral);
+      border-color: var(--coral);
+      color: var(--navy);
+      opacity: 1;
+    }
+    @media (prefers-reduced-motion: reduce) { .hero .actions .button { transition: none; } }
+
+
+    .deep-robotics-motion {
+      display: inline-block;
+      transform-origin: center bottom;
+      animation: robotics-bump 2.8s ease-in-out infinite;
+    }
+    @keyframes robotics-bump {
+      0%, 55%, 100% { transform: translateY(0) scale(1, 1); }
+      63% { transform: translateY(2px) scale(1.025, .96); }
+      74% { transform: translateY(-9px) scale(.99, 1.02); }
+      84% { transform: translateY(0) scale(1.01, .98); }
+      91% { transform: translateY(-3px) scale(1, 1); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .deep-robotics-motion { animation: none; }
+    }
+
 </style>
 
 </head>
@@ -172,7 +199,7 @@
       <div class="wrap hero-layout">
         <div>
           <p class="eyebrow">Mr. Nhyie Yankyerah</p>
-          <h1>Deep Robotics</h1>
+          <h1 class="deep-robotics-motion">Deep Robotics</h1>
           <p class="hero-lead">Exploring biorobotics, embedded systems and the engineering of movement.</p>
           <p class="hero-detail">I work across mechanical design, custom electronics and control systems, with a particular interest in prosthetics and human-machine interaction. I also teach computing and robotics.</p>
           <div class="actions">
