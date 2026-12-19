@@ -197,7 +197,64 @@
       }
     }
 
-</style>
+
+    /* ---------- Skill graph ---------- */
+    .skills { background: var(--mist); padding: clamp(48px, 7vw, 100px) 0; }
+    .sg-card { background: white; padding: clamp(12px, 2vw, 24px); }
+    .sg-legend { display: flex; flex-wrap: wrap; gap: 8px 10px; margin-bottom: 8px; }
+    .sg-legend button { font: .85rem var(--mono); letter-spacing: .035em; display: inline-flex; align-items: center; gap: 8px; background: transparent; color: var(--ink); border: 1px solid #cbc9c2; border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+    .sg-legend button:hover, .sg-legend button[aria-pressed="true"] { background: var(--navy); color: white; border-color: var(--navy); }
+    .sg-legend i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+    .sg-tools { display: flex; gap: 8px; justify-content: flex-end; margin-bottom: 4px; }
+    .sg-tools button { font: 1rem var(--mono); width: 38px; height: 38px; border-radius: 50%; border: 1px solid #cbc9c2; background: transparent; color: var(--ink); cursor: pointer; }
+    .sg-tools button:hover { background: var(--coral); border-color: var(--coral); color: var(--navy); }
+    .sg-scroll { overflow-x: auto; }
+    #sg-svg { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; max-height: 86vh; margin-inline: auto; cursor: grab; touch-action: pan-x pan-y; }
+    #sg-svg text { font-family: var(--body); fill: var(--ink); pointer-events: none; }
+    #sg-svg .sg-root { font-family: var(--mono); letter-spacing: .035em; }
+    #sg-svg .sg-n { cursor: pointer; }
+    #sg-svg .sg-n:focus-visible { outline: none; }
+    #sg-svg .sg-n:focus-visible circle { stroke: var(--coral); stroke-width: 3; }
+    #sg-svg .sg-dim { opacity: .13; }
+    #sg-svg .sg-n, #sg-svg path { transition: opacity .2s ease; }
+    .sg-panel { margin-top: 16px; padding: 20px; background: var(--cream); min-height: 150px; }
+    .sg-panel .eyebrow { color: var(--teal); margin-bottom: 6px; }
+    .sg-panel h3 { font-size: 1.75rem; line-height: 1.2; font-weight: 400; }
+    .sg-panel p { color: var(--muted); font-size: 1.1rem; margin-top: 8px; }
+    .sg-meter { display: flex; align-items: center; gap: 12px; margin-top: 12px; font: .95rem var(--mono); letter-spacing: .035em; }
+    .sg-bars { display: flex; gap: 4px; }
+    .sg-bars span { width: 26px; height: 10px; background: #cbc9c2; position: relative; overflow: hidden; }
+    .sg-bars span b { position: absolute; inset: 0 auto 0 0; background: var(--navy); }
+    .sg-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .sg-chips button { font: .85rem var(--mono); border: 1px solid var(--teal); color: var(--teal); background: transparent; border-radius: 999px; padding: 4px 12px; cursor: pointer; }
+    .sg-chips button:hover { background: var(--teal); color: white; }
+    .sg-levels { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px 24px; margin-top: 18px; color: var(--muted); font-size: .95rem; }
+    .sg-levels b { display: block; font: .9rem var(--mono); letter-spacing: .035em; color: var(--ink); font-weight: 400; }
+    .sg-legend button:focus-visible, .sg-tools button:focus-visible, .sg-chips button:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; }
+    @media (max-width: 700px) { #sg-svg { min-width: 720px; max-height: none; } }
+    @media (prefers-reduced-motion: reduce) { #sg-svg .sg-n, #sg-svg path { transition: none; } }
+
+    /* ---------- Skill graph: plain light pass ---------- */
+    #skills.skills { background: #fff; color: var(--ink); }
+    #skills .sg-card { background: none; padding: 0; border: 0; box-shadow: none; }
+    #skills .section-head { margin-bottom: 8px; }
+    #sg-svg text { fill: var(--muted); }
+    #sg-svg .sg-root { fill: var(--navy); }
+    #sg-svg .sg-cat { font-size: 18px; font-weight: 700; fill: var(--navy); stroke: var(--navy); stroke-width: .7px; }
+    #sg-svg .sg-br { font-size: 13.5px; font-weight: 700; fill: var(--ink); }
+    #sg-svg .sg-lf { font-size: 12px; font-weight: 400; fill: var(--muted); }
+    #sg-svg .sg-halo { fill: #fff; stroke: #fff; stroke-width: 5px; stroke-linejoin: round; opacity: .94; }
+    #sg-svg .sg-hint { transition: transform 1.1s cubic-bezier(.65,0,.35,1), opacity .4s ease; }
+    #sg-svg .sg-n:hover text:not(.sg-halo) { fill: var(--ink); }
+    #sg-svg .sg-link { stroke-dasharray: 1; animation: sg-draw 1.6s ease-out both; }
+    @keyframes sg-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+    #skills .sg-panel { background: none; border: 0; border-top: 1px solid #e3e1da; border-radius: 0; box-shadow: none; padding: 16px 0 0; min-height: 130px; text-align: center; }
+    #skills .sg-panel h3 { font-size: 1.5rem; }
+    #skills .sg-panel p { font-size: 1.05rem; max-width: 40rem; margin-inline: auto; }
+    #skills .sg-meter { justify-content: center; }
+    #skills .sg-bars span { border-radius: 0; }
+    @media (prefers-reduced-motion: reduce) { #sg-svg .sg-link { animation: none; } }
+    </style>
 
 </head>
 <body>
@@ -261,9 +318,18 @@
         
       </div>
     </section>
+        <section class="skills" id="skills">
+      <div class="wrap">
+        <div class="section-head"><span class="section-index">03 / SKILLS</span><div><h2>Skill graph</h2><p class="section-desc">Everything I work with, grouped by branch. Dot size shows how well I know it, from aware to advanced. Select a skill for details.</p></div></div>
+        <div class="sg-card">
+          <div class="sg-scroll"><svg id="sg-svg" viewBox="-430 -430 860 860" role="group" aria-label="Radial skill graph"></svg></div>
+          <div class="sg-panel" id="sg-panel" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
     <section class="contact" id="contact">
       <div class="wrap">
-        <div class="section-head"><div><span class="section-index">03 / CONTACT</span><h2>Ready to build</h2><p>Have a robotics or assistive technology idea? Let’s compare notes.</p>
+        <div class="section-head"><div><span class="section-index">04 / CONTACT</span><h2>Ready to build</h2><p>Have a robotics or assistive technology idea? Let’s compare notes.</p>
           <div class="actions">
             
             <a class="button button-primary" href="https://wa.me/233548581287" target="_blank" rel="noopener noreferrer"><svg class="whatsapp-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.98L2 22l5.2-1.47A10 10 0 1 0 12.04 2Zm0 18.1a8.1 8.1 0 0 1-4.13-1.13l-.3-.18-3.08.87.88-3-.2-.32a8.1 8.1 0 1 1 6.83 3.76Zm4.44-6.08c-.24-.12-1.43-.7-1.65-.78-.22-.08-.38-.12-.54.12-.16.24-.62.78-.76.94-.14.16-.28.18-.52.06-.24-.12-1.02-.38-1.94-1.2-.72-.64-1.2-1.43-1.34-1.67-.14-.24-.02-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.2-.47-.4-.4-.54-.4h-.46c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.7 2.6 4.12 3.65.58.25 1.03.4 1.39.51.58.18 1.1.16 1.51.1.46-.07 1.43-.59 1.63-1.16.2-.58.2-1.07.14-1.17-.06-.1-.22-.16-.46-.28Z"/></svg>WhatsApp</a>
@@ -275,5 +341,154 @@
     </section>
   </main>
   <footer><div class="wrap footer-row"><span>BSc Information Technology · Accra Institute of Technology</span><div class="footer-links"><a href="https://github.com/mrnhyie">GitHub</a><a href="https://instagram.com/mrnhyie">Instagram</a><a href="mailto:mr.nhyie@gmail.com">Email</a></div></div></footer>
+<script>
+(function () {
+  // EDIT HERE: [name, rating 0-5, short note]. Half steps (3.5) sit between two levels.
+  var DATA = [
+    { n: 'Software', c: '#8f95c9', b: [
+      { n: 'Backend', l: [['Go', 4, 'Main language for APIs and services.'], ['Gin', 3.5, 'Go web framework.'], ['Laravel / PHP', 3.5, 'Web apps and APIs.'], ['PostgreSQL', 3.5, 'Relational data for platforms and marketplaces.'], ['REST APIs', 4, 'Designing and consuming HTTP APIs.']] },
+      { n: 'Mobile', l: [['React Native', 3.5, 'Cross-platform apps, including Bluetooth control.'], ['Expo', 3.5, 'Build and ship workflow for React Native.'], ['SQLite', 3, 'Local on-device storage.']] },
+      { n: 'Languages', l: [['Python', 3.5, 'Scripting, data work and machine learning.'], ['C / C++', 3.5, 'Firmware and low-level code.'], ['JavaScript', 3.5, 'Front ends and tooling.']] },
+      { n: 'Dev tools', l: [['Git', 3.5, 'Version control.'], ['Linux', 3, 'Daily command-line work.'], ['Local AI agents', 3, 'Running coding agents on my own machine.']] }] },
+    { n: 'Electrical', c: '#f4998c', b: [
+      { n: 'Embedded', l: [['ESP32', 4, 'Main microcontroller for connected builds.'], ['Arduino', 4, 'Rapid prototyping and teaching.'], ['Firmware in C/C++', 3.5, 'Drivers, state machines and peripherals.']] },
+      { n: 'Custom PCBs', l: [['Schematics', 3, 'Capturing circuits around microcontrollers.'], ['PCB layout', 3, 'Compact boards with peripherals.'], ['Soldering', 3.5, 'Through-hole and prototype assembly.']] },
+      { n: 'Sensors', l: [['Fingerprint', 3.5, 'Biometric attendance hardware.'], ['RFID', 3.5, 'Card-based identification.'], ['Gas / flame', 3, 'Fire detection work.']] },
+      { n: 'Comms', l: [['Bluetooth LE', 3.5, 'Lock and unlock control from a phone.'], ['Wi-Fi / MQTT', 3.5, 'Device-to-cloud messaging.'], ['UART / I2C / SPI', 3.5, 'Board-level buses.']] }] },
+    { n: 'Mechanical', c: '#7fb0b4', b: [
+      { n: 'CAD', l: [['Onshape', 3.5, 'Parametric parts and assemblies.'], ['Assemblies', 3, 'Fitting parts into working mechanisms.']] },
+      { n: '3D printing', l: [['FDM printing', 4, 'Prototypes and product parts.'], ['Print tuning', 3.5, 'Settings, tolerances and materials.']] },
+      { n: 'Actuators', l: [['Stepper motors', 3.5, 'NEMA17 drives.'], ['Gear trains', 3, 'Planetary gear reductions.'], ['Servos', 3.5, 'Robot arm and hobby joints.']] }] },
+    { n: 'Systems', c: '#e3c276', b: [
+      { n: 'Robotics', l: [['Mechatronics', 3.5, 'Mechanics, electronics and code working together.'], ['Drones / VTOL', 3, 'Delivery drone hardware and software.'], ['Control basics', 3, 'Closed-loop motion and sensing.']] },
+      { n: 'Biorobotics', l: [['Prosthetic concepts', 2.5, 'Actuator layouts and user interaction.'], ['Human-machine interfaces', 2.5, 'Sensing people to drive machines.']] },
+      { n: 'Data / ML', l: [['Machine learning', 2.5, 'Applied to urban drainage safety.'], ['Data analysis', 3, 'Cleaning and exploring datasets.']] }] },
+    { n: 'Teaching', c: '#a6cdb3', b: [
+      { n: 'Education', l: [['Robotics teaching', 4, 'Weekly classes and clubs.'], ['Curriculum design', 3.5, 'Lesson plans that end in working projects.'], ['STEM mentoring', 4, 'Guiding students through builds.']] }] }
+  ];
+
+  var svg = document.getElementById('sg-svg'), panel = document.getElementById('sg-panel'), legend = document.getElementById('sg-legend');
+  if (!svg) return;
+  var NS = 'http://www.w3.org/2000/svg', GAP = 7, nodes = [], catNodes = [];
+  function avg(a) { var r = a.filter(function (x) { return x > 0; }); return r.length ? r.reduce(function (s, x) { return s + x; }, 0) / r.length : 0; }
+  function rating(n) { return n.kids.length ? avg(n.kids.map(rating)) : (n.r || 0); }
+  function label(v) { return v >= 4 ? 'Advanced' : v >= 3 ? 'Proficient' : v >= 2 ? 'Beginner' : v >= 1 ? 'Aware' : 'Not yet'; }
+  function pos(n) { var t = n.ang * Math.PI / 180; return [n.rad * Math.cos(t), n.rad * Math.sin(t)]; }
+  function el(t, at, p) { var e = document.createElementNS(NS, t); for (var k in at) e.setAttribute(k, at[k]); (p || svg).appendChild(e); return e; }
+
+  var total = 0; DATA.forEach(function (c) { c.b.forEach(function (b) { total += b.l.length; }); });
+  var step = (360 - GAP * DATA.length) / total, a = -90;
+  var root = { id: 'root', name: 'Nhyie', rad: 0, lvl: -1, kids: [], desc: 'Robotics and electronics engineer. Select a branch or a skill to see the details.' };
+  nodes.push(root);
+  DATA.forEach(function (c, ci) {
+    var cn = { id: 'c' + ci, name: c.n, color: c.c, rad: 92, lvl: 0, kids: [], parent: root, desc: 'Branch overview. Select a sub-area or a skill to go deeper.' };
+    c.b.forEach(function (b, bi) {
+      var bn = { id: 'b' + ci + '_' + bi, name: b.n, color: c.c, rad: 188, lvl: 1, kids: [], parent: cn, desc: 'Group of related skills.' };
+      b.l.forEach(function (l, li) {
+        var ln = { id: 'l' + ci + '_' + bi + '_' + li, name: l[0], r: l[1], color: c.c, rad: 290, lvl: 2, kids: [], parent: bn, desc: l[2], ang: a + step / 2 };
+        a += step; bn.kids.push(ln); nodes.push(ln);
+      });
+      bn.ang = (bn.kids[0].ang + bn.kids[bn.kids.length - 1].ang) / 2; cn.kids.push(bn); nodes.push(bn);
+    });
+    cn.ang = (cn.kids[0].ang + cn.kids[cn.kids.length - 1].ang) / 2;
+    a += GAP; root.kids.push(cn); nodes.push(cn); catNodes.push(cn);
+  });
+
+  var defs = el('defs', {}), bf = el('filter', { id: 'sg-blur', x: '-150%', y: '-150%', width: '400%', height: '400%' }, defs);
+  el('feGaussianBlur', { stdDeviation: 5 }, bf);
+  var gL = el('g', {}), gN = el('g', {});
+  function P(ang, r) { var t = ang * Math.PI / 180; return (r * Math.cos(t)).toFixed(1) + ',' + (r * Math.sin(t)).toFixed(1); }
+  nodes.forEach(function (n) {
+    if (!n.parent) return;
+    var pa = n.parent.ang || 0, pr = n.parent === root ? 0 : n.parent.rad, m = (pr + n.rad) / 2;
+    n.line = el('path', { d: 'M' + P(pa, pr) + 'C' + P(pa, m) + ' ' + P(n.ang, m) + ' ' + P(n.ang, n.rad), fill: 'none', stroke: n.color, 'stroke-opacity': n.lvl === 2 ? .55 : .75, 'stroke-width': n.lvl === 0 ? 2.4 : n.lvl === 1 ? 1.6 : 1.1, 'stroke-linecap': 'round', pathLength: 1, 'class': 'sg-link' }, gL);
+  });
+  nodes.forEach(function (n) {
+    var q = n === root ? [0, 0] : pos(n), g = el('g', { 'class': 'sg-n', tabindex: 0, role: 'button', 'aria-label': n.name }, gN); n.g = g;
+    var rr = n === root ? 26 : n.lvl === 2 ? 2.5 + rating(n) * 1.5 : n.lvl === 1 ? 7 : 11;
+    el('circle', { cx: q[0], cy: q[1], r: rr, fill: n === root ? '#dce5e5' : n.color, 'fill-opacity': n.lvl === 2 && !n.r ? .15 : 1, stroke: '#fff', 'stroke-width': 2 }, g);
+    if (n === root) { var t0 = el('text', { x: 0, y: 5, 'text-anchor': 'middle', 'font-size': 13, 'class': 'sg-root' }, g); t0.textContent = 'nhyie'; return; }
+    var flip = Math.cos(n.ang * Math.PI / 180) < 0, off = rr + 5, cls = n.lvl === 0 ? 'sg-cat' : n.lvl === 1 ? 'sg-br' : 'sg-lf', at;
+    if (n.lvl === 0) { at = { x: q[0], y: q[1] - 20, 'text-anchor': 'middle' }; }
+    else { at = { transform: 'translate(' + q[0] + ',' + q[1] + ') rotate(' + (flip ? n.ang + 180 : n.ang) + ')', x: flip ? -off : off, y: n.lvl === 1 ? (flip ? -7.5 : 14.5) : 3.5, 'text-anchor': flip ? 'end' : 'start' }; }
+    [1, 0].forEach(function (halo) { var t = el('text', Object.assign({ 'class': cls + (halo ? ' sg-halo' : '') }, at), g); t.textContent = n.name; });
+    g.addEventListener('click', function (e) { e.stopPropagation(); select(n); });
+    g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(n); } });
+  });
+  root.g.addEventListener('click', function (e) { e.stopPropagation(); select(root); });
+  root.g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(root); } });
+
+  function chain(n) { var s = {}; while (n) { s[n.id] = 1; n = n.parent; } return s; }
+  function down(n, s) { s[n.id] = 1; n.kids.forEach(function (k) { down(k, s); }); }
+  var sel = root, legBtns = [];
+  function select(n) {
+    sel = n; var on = {};
+    if (n !== root) { on = chain(n); down(n, on); }
+    nodes.forEach(function (m) { var d = n !== root && !on[m.id]; m.g.classList.toggle('sg-dim', d); if (m.line) m.line.classList.toggle('sg-dim', d); });
+    var v = rating(n), where = n === root ? 'Overview' : n.lvl === 2 ? n.parent.parent.name + ' / ' + n.parent.name : n.lvl === 1 ? n.parent.name : 'Branch';
+    var h = '<p class="eyebrow" style="margin:0 auto 6px">' + where + '</p><h3>' + n.name + '</h3><p>' + n.desc + '</p>';
+    if (n !== root) {
+      var bars = ''; for (var i = 1; i <= 5; i++) bars += '<span><b style="background:' + n.color + ';width:' + Math.max(0, Math.min(1, v - (i - 1))) * 100 + '%"></b></span>';
+      h += '<div class="sg-meter"><div class="sg-bars" aria-hidden="true">' + bars + '</div><span>' + (Math.round(v * 10) / 10) + ' / 5 · ' + label(v) + (n.lvl < 2 ? ' (average)' : '') + '</span></div>';
+    }
+    panel.innerHTML = h;
+  }
+  svg.addEventListener('click', function () { select(root); });
+  select(root);
+
+  // moving pointer: shows visitors that nodes can be clicked or tapped, stops at the first interaction
+  (function () {
+    var byId = {}; nodes.forEach(function (n) { byId[n.id] = n; });
+    var stops = ['c0', 'l0_0_0', 'c1', 'l1_0_0', 'c2', 'l2_1_0'].map(function (i) { return byId[i]; }).filter(Boolean);
+    var hint = el('g', { 'class': 'sg-hint', 'pointer-events': 'none', 'aria-hidden': 'true' });
+    var ring = el('circle', { r: 16, fill: 'none', stroke: '#ef5946', 'stroke-width': 2.5, opacity: 0 }, hint);
+    var cur = el('path', { d: 'M0,0 L0,20 L5.2,15.2 L8.8,23 L12.4,21.4 L8.9,13.8 L16,13.4 Z', fill: '#292d54', stroke: '#fff', 'stroke-width': 1.6, 'stroke-linejoin': 'round' }, hint);
+    var alive = true, started = false, i = 0, timer;
+    function at(n) { var q = pos(n); hint.style.transform = 'translate(' + q[0] + 'px,' + q[1] + 'px)'; }
+    var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    hint.style.transition = 'none'; hint.style.opacity = 0; at(stops[0]);
+    function stop() { if (!alive) return; alive = false; clearTimeout(timer); hint.style.transition = 'opacity .4s ease'; hint.style.opacity = 0; setTimeout(function () { hint.remove(); }, 500); }
+    function tap() {
+      if (!alive) return;
+      ring.animate([{ transform: 'scale(.2)', opacity: .9 }, { transform: 'scale(1.5)', opacity: 0 }], { duration: 750, easing: 'ease-out' });
+      cur.animate([{ transform: 'scale(1)' }, { transform: 'scale(.8)' }, { transform: 'scale(1)' }], { duration: 320 });
+      timer = setTimeout(next, 1500);
+    }
+    function next() { if (!alive) return; i = (i + 1) % stops.length; at(stops[i]); timer = setTimeout(tap, 1250); }
+    function start() {
+      if (started || !alive) return; started = true;
+      hint.style.opacity = 1;
+      if (still) return;
+      setTimeout(function () { if (!alive) return; hint.style.transition = ''; timer = setTimeout(tap, 600); }, 2200);
+    }
+    svg.addEventListener('pointerdown', stop); svg.addEventListener('keydown', stop); svg.addEventListener('focusin', stop);
+    svg.addEventListener('mouseover', function (e) { if (e.target.closest && e.target.closest('.sg-n')) stop(); });
+    if ('IntersectionObserver' in window) { new IntersectionObserver(function (es) { if (es[0].isIntersecting) start(); }, { threshold: .4 }).observe(svg); } else { start(); }
+  })();
+
+  // zoom and pan: buttons for everyone, drag for mouse, Ctrl/Cmd + wheel so the page still scrolls
+  var vb = { x: -430, y: -430, w: 860, h: 860 };
+  function setVB() { svg.setAttribute('viewBox', vb.x + ' ' + vb.y + ' ' + vb.w + ' ' + vb.h); }
+  function zoom(f, cx, cy) {
+    var nw = Math.min(860, Math.max(200, vb.w * f)), s = nw / vb.w;
+    cx = cx == null ? vb.x + vb.w / 2 : cx; cy = cy == null ? vb.y + vb.h / 2 : cy;
+    vb.x = cx - (cx - vb.x) * s; vb.y = cy - (cy - vb.y) * s; vb.w = nw; vb.h *= s; setVB();
+  }
+  svg.addEventListener('wheel', function (e) {
+    if (!(e.ctrlKey || e.metaKey)) return; e.preventDefault();
+    var r = svg.getBoundingClientRect();
+    zoom(e.deltaY > 0 ? 1.1 : .9, vb.x + (e.clientX - r.left) / r.width * vb.w, vb.y + (e.clientY - r.top) / r.height * vb.h);
+  }, { passive: false });
+  var drag = null, dragged = false;
+  svg.addEventListener('pointerdown', function (e) { if (e.pointerType === 'touch') return; drag = { x: e.clientX, y: e.clientY }; dragged = false; });
+  window.addEventListener('pointermove', function (e) {
+    if (!drag) return; var r = svg.getBoundingClientRect(), f = Math.max(vb.w / r.width, vb.h / r.height);
+    var dx = e.clientX - drag.x, dy = e.clientY - drag.y; if (Math.abs(dx) + Math.abs(dy) > 3) dragged = true;
+    vb.x -= dx * f; vb.y -= dy * f; drag = { x: e.clientX, y: e.clientY }; setVB();
+  });
+  window.addEventListener('pointerup', function () { drag = null; });
+  svg.addEventListener('click', function (e) { if (dragged) { e.stopImmediatePropagation(); dragged = false; } }, true);
+})();
+</script>
 </body>
 </html>
